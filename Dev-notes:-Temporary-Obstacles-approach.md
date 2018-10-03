@@ -27,7 +27,7 @@ Otherwise, no further 3D obstacle points need to be generated.
 
 ![image](https://user-images.githubusercontent.com/190195/46400109-3070fe00-c72c-11e8-84e3-9ec50ed4b44a.png)
 
-4. If an entire edge of an obstacle, is clipped off away due to gradient (whether it's zero , negative or positive), an implicit edge to later connect the remaining clip points (if any) towards both original corners of the obstacle edge, is required. This implicit edge operates on rules similar to that of above.
+4. If an entire edge of an obstacle, is clipped off away due to sloped gradient of navmesh surface (whether it's zero , negative or positive), an implicit edge to later connect the remaining clip points (if any) towards both original corners of the obstacle edge, is required. This implicit edge operates on rules similar to that of above.
 
 ![image](https://user-images.githubusercontent.com/190195/46400124-3961cf80-c72c-11e8-85fb-8bc8fdfad8a4.png)
 
