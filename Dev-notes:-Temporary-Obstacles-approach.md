@@ -17,7 +17,7 @@ ___________
 
 Projected individual convex obstacle region over tri-polygon geometry rules:
 -------------------
-1. Any generated node (triangle) whose all 3 vertices belong to blocking obstacle is considered disabled and non-enterable.
+1. From a geometric standpoint, any generated node (triangle) whose all 3 vertices belong to blocking obstacle is considered disabled and non-enterable. They are treated as "holes" and such.
 2. When iterating through obstacle edges, determine starting 2D raycast direction to ensure it starts from within current tri-polygon in question. If Forward direction, will add 3D obstacle end-point at tail of raycast. If Reversed direction, will add 3D obstacle end-point at head of raycast.
 3. Clip points whose clipped direction points towards the same original obstacle corner are meant to be connected together over an implicit edge. If the projected implicit blocking edge crosses out of the current node triangle from within it, (ie. t2 < 1), then only a 3D obstacle point needs to be further generated at t2. 
 
