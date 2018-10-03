@@ -6,7 +6,7 @@ Project start/end points for the edges along given slope/triangular topology of 
 
 ![image](https://user-images.githubusercontent.com/190195/46347113-fa287580-c67c-11e8-8cad-59da7b610348.png)
 
--With given edge points of obstacle projected over bounding triangle node and the surrounding points for the bounding triangle node, re-subdivide the node triangle (each one) into a new set of sub-triangles. Some form of delauney triangulation can be used like this: https://travellermap.com/tmp/delaunay.htm to generate triangulation from points as a means of subdividing a given triangle node. But if you have any other ideas to generate a good/better triangulation, do suggest them here. 
+-With given edge points of obstacle projected over bounding triangle node and the surrounding points for the bounding triangle node, re-subdivide the node triangle (each one) into a new set of sub-triangles. Some form of delauney triangulation can be used like this: https://travellermap.com/tmp/delaunay.htm to generate triangulation from points as a means of subdividing a given triangle node. But if you have any other ideas to generate a good/better triangulation, do suggest them here. Actually, why not use: https://wanadev.github.io/holes-in ?
 - Reconnect the nodes, (neighboring and such) to the newly created sub-triangles, each sub triangle forming a new node within the triangle network of each (old) navmesh triangle..
 
 For realtime navmesh update performance, you'd nee a data structure to maintain connection to old navmesh triangle cache (and how many obstacles are covering over it). If remove/move obstacle,  remove obstacle reference from old navmesh triangle cache, and re-adding it to new set of triangle nodes (create cache upon demand) upon moving. If obstacle list of old triangle cache ends up being empty (ie. all obstacles removed), then old triangle can be restored, then reconnect to neighours accordingly (where neighbours may be subdivided accordginly, refer to navmesh triangle cache if this is so..). If obstacle list of old triangle cache still has obstacles in that list, it needs to re-update it's topology based off the remaining obstacles that are still over that given triangle.
@@ -18,7 +18,7 @@ ___________
 Projected individual convex obstacle region over tri-polygon geometry rules:
 -------------------
 1. Any generated node (triangle) whose all 3 vertices belong to blocking obstacle is considered disabled and non-enterable.
-2. When iterating through obstacle edges, determine starting 2D raycast direction to ensure it starts from within current tri-polygon in question. If Forward direction, will add 3D obstacle point at tail of raycast. If Reversed direction, will add 3D obstacle point at head of raycast.
+2. When iterating through obstacle edges, determine starting 2D raycast direction to ensure it starts from within current tri-polygon in question. If Forward direction, will add 3D obstacle end-point at tail of raycast. If Reversed direction, will add 3D obstacle end-point at head of raycast.
 3. Clip points whose clipped direction points towards the same original obstacle corner are meant to be connected together over an implicit edge. If the projected implicit blocking edge crosses out of the current node triangle from within it, (ie. t2 < 1), then only a 3D obstacle point needs to be further generated at t2. 
 
 ![image](https://user-images.githubusercontent.com/190195/46400117-3666df00-c72c-11e8-9ac1-57d3262e9b79.png)
@@ -32,7 +32,7 @@ Otherwise, no further 3D obstacle points need to be generated.
 ![image](https://user-images.githubusercontent.com/190195/46400124-3961cf80-c72c-11e8-85fb-8bc8fdfad8a4.png)
 
 5. With all given 3D obstacle points within the 3 main corner points of each tri-polygon node, form up a triangulation from these points to subdivide the existing tri-polygon node. 
-6. Such a tiangulation may often produce degenerate trangles (zero-area, or extremely thin trangles) if the 3D obstalce points are clamped to the edge of the current triangle. Degenerate triangles are assigned absolutely zero cost (their repsective nodes are costless), no flow fields, and NO pathed portals are generated for such degenerate nodes during funneling. If found within a degenerate triangle and need a flowfield, always take reference from the neighboring triangle with the closest portal.
+6. Such a tiangulation if using the delauney method may produce degenerate connecting triangle nodes (zero-area, or extremely thin triangles ) if the 3D obstalce points are clamped to the edge of the current triangle, therefore running along as if it's an edge itself. Degenerate triangles are assigned absolutely zero cost (their repsective nodes are costless), no flow fields, and NO pathed portals are generated for such degenerate nodes during funneling. If found within a degenerate triangle and need a flowfield, always take reference from the neighboring triangle with the closest portal.
 
 
 Multiple obstacles over original tri-polygon reference node:
