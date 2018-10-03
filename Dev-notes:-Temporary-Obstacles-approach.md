@@ -10,9 +10,6 @@ Project start/end points for the edges along given slope/triangular topology of 
 - Reconnect the nodes, (neighboring and such) to the newly created sub-triangles, each sub triangle forming a new node within the triangle network of each (old) navmesh triangle..
 
 For realtime navmesh update performance, you'd nee a data structure to maintain connection to old navmesh triangle cache (and how many obstacles are covering over it). If remove/move obstacle,  remove obstacle reference from old navmesh triangle cache, and re-adding it to new set of triangle nodes (create cache upon demand) upon moving. If obstacle list of old triangle cache ends up being empty (ie. all obstacles removed), then old triangle can be restored, then reconnect to neighours accordingly (where neighbours may be subdivided accordginly, refer to navmesh triangle cache if this is so..). If obstacle list of old triangle cache still has obstacles in that list, it needs to re-update it's topology based off the remaining obstacles that are still over that given triangle.
-
-I think the current system has zone Nodes but a lot of geometric data was removed from it as it's not relavant to pathfinding. If you've got a seperate mesh reference for the navmesh, I suggest you relate each triangle in that mesh reference to the respective Nodes...though you might need to modify source code to facilitate this process of relating the mesh geometry to the Node.
-
 ___________
 
 Projected individual convex obstacle region over tri-polygon geometry rules:
