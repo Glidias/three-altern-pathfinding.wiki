@@ -38,6 +38,7 @@ Otherwise, no further 3D obstacle points need to be generated.
 Multiple obstacles over original tri-polygon reference node:
 1. Keep track of a list of all obstacles that affect given tri-polygon. (their positions/size,specs, etc.)
 2. Anytime an obstacle is moved/removed from within that given tri-polygon, recalculate all obstacle points of all obstacles.
-3. To do this, first project each obstacle indepdenantly over tri-polygon reference node. This forms up a list of edges for that given obstacle.
-4. Check, for each edge, whethe
+3. To do this, first collect all groups of obstacles that happen to be intersecting against each other in 2D. These obstacles will have to be merged together as a series of outline points. But how should this be formed up? Hmm...
+4.  Perhaps, using something like this may be easier: https://wanadev.github.io/holes-in
+
  
