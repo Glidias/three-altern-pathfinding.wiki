@@ -23,17 +23,17 @@ Projected individual convex obstacle region over tri-polygon geometry rules:
 
 ![image](https://user-images.githubusercontent.com/190195/46400109-3070fe00-c72c-11e8-84e3-9ec50ed4b44a.png)
 
-![image](https://user-images.githubusercontent.com/190195/46400117-3666df00-c72c-11e8-9ac1-57d3262e9b79.png
+![image](https://user-images.githubusercontent.com/190195/46400117-3666df00-c72c-11e8-9ac1-57d3262e9b79.png)
 
 ![image](https://user-images.githubusercontent.com/190195/46400124-3961cf80-c72c-11e8-85fb-8bc8fdfad8a4.png)
 
 4. If part of/or an entire edge, of an obstacle, is clipped off away due to sloped gradient of navmesh surface (for the first case), then continue on to next available obstacle edge to be drawn. Simply connect the last previous reference point (being marked out) to the current starting draw point if needed to avoid gaps/breakages in the path line. If there is no more "next available obstacle edge" to be drawn, then the algorithm is required to "complete the loop", by reconnecting back a new obstacle line to the very first reference starting obstacle point (clamped along any gradient falloff only, if any).
 
-5. For 2nd case of clipping away due to current triangle edge, the last reference point (being marked out), should be based off any gradient falloff clipping (if any), as though the last reference point was floating outside the bounds of the triangle, instead of the clipped point at triangle edge.
+5. For 2nd case of clipping away due to current triangle edge, the last/first reference point (being marked out), should be based off any gradient falloff clipping (if any), as though the last/first reference point was floating outside the bounds of the triangle, instead of the clipped point at triangle edge.
 
 
-5. With all given 3D obstacle points forming a complete hole within the 3 main corner points of each tri-polygon node, form up a triangulation from these points to subdivide the existing tri-polygon node. 
-6. Such a triangulation if using the delauney method may produce degenerate connecting triangle nodes (zero-area, or extremely thin triangles ) if the 3D obstalce points are clamped to the edge of the current triangle, therefore running along as if it's an edge itself. Degenerate triangles are assigned absolutely zero cost (their repsective nodes are costless), no flow fields, and NO pathed portals are generated for such degenerate nodes during funneling. If found within a degenerate triangle and need a flowfield, always take reference from the neighboring triangle with the closest portal. Alternatively, consider removing degenerate triangles? Not too sure. For a edge-to-edge A star graph, this should be done, but for a centroid based graph, connecting centroid to centriod ? Hmm... Need to see how to convert or collapse degenerated edged triagles and see if neighboring triangles happen to share the same degenerated edge? 
+6. With all given 3D obstacle points forming a complete hole within the 3 main corner points of each tri-polygon node, form up a triangulation from these points to subdivide the existing tri-polygon node. 
+7. Such a triangulation if using the delauney method may produce degenerate connecting triangle nodes (zero-area, or extremely thin triangles ) if the 3D obstalce points are clamped to the edge of the current triangle, therefore running along as if it's an edge itself. Degenerate triangles are assigned absolutely zero cost (their repsective nodes are costless), no flow fields, and NO pathed portals are generated for such degenerate nodes during funneling. If found within a degenerate triangle and need a flowfield, always take reference from the neighboring triangle with the closest portal. Alternatively, consider removing degenerate triangles? Not too sure. For a edge-to-edge A star graph, this should be done, but for a centroid based graph, connecting centroid to centriod ? Hmm... Need to see how to convert or collapse degenerated edged triagles and see if neighboring triangles happen to share the same degenerated edge? 
 
 
 Multiple obstacles over original tri-polygon reference node:
