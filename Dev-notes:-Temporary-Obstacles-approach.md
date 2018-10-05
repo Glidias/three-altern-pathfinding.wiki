@@ -27,9 +27,9 @@ Projected individual convex obstacle region over tri-polygon geometry rules:
 
 ![image](https://user-images.githubusercontent.com/190195/46400124-3961cf80-c72c-11e8-85fb-8bc8fdfad8a4.png)
 
-4. If part of/or an entire edge, of an obstacle, is clipped off away (due to either case), then continue on to next available obstacle edge to be drawn. Simply connect the last previous reference point (being marked out) to the current starting draw point if needed to avoid gaps/breakages in the path line. If there is no more "next available obstacle edge" to be drawn, then the algorithm is required to "complete the loop", by reconnecting back a new obstacle line to the very first reference starting obstacle point.
+4. If part of/or an entire edge, of an obstacle, is clipped off away (due to either case), then continue on to next available obstacle edge to be drawn. Simply connect the "last previous reference point" (being marked out) to the current starting draw point if needed to avoid gaps/breakages in the path line. If there is no more "next available obstacle edge" to be drawn, then the algorithm is required to "complete the loop", by reconnecting back a new obstacle line to the very "first reference starting obstacle point".
 
-5. How to determine the correct "last/first" reference starting point for the reconnecting process? The  first/last marked out reference point must refer to the point variant of similar clip type. (ie. 1st case match 1st case, 2nd case match 2nd case). Thus, one must keep track of both marked points of both cases (either due to gradient falloff vs clip off due to triangle edge boundary) for the given last/first reference point while tracing over the given triangle surface.
+5. How to determine the correct "last/first reference point" for the reconnecting process? The  first/last marked out reference point must refer to the point variant of similar clip type. (ie. 1st case match 1st case, 2nd case match 2nd case). Thus, one must keep track of both marked points of both cases (either due to gradient falloff vs clip off due to triangle edge boundary) for the given last/first reference point while tracing over the given triangle surface to ensure the matching one can be chosen for reconnection.
 
 ![image](https://user-images.githubusercontent.com/190195/46545907-3c121f80-c8fa-11e8-9e7d-a2f61e9b9a1b.png)
 
