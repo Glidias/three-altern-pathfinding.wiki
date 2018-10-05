@@ -26,7 +26,7 @@ Projected individual convex obstacle region over tri-polygon geometry rules:
 
 ![image](https://user-images.githubusercontent.com/190195/46400124-3961cf80-c72c-11e8-85fb-8bc8fdfad8a4.png)
 
-4. If part of/or an entire edge, of an obstacle, is clipped off away due to sloped gradient of navmesh surface (for the first case), then continue on to next available obstacle edge to be drawn. Simply connect the last previous reference point (being marked out) to the current starting draw point if needed to avoid gaps/breakages in the path line.
+4. If part of/or an entire edge, of an obstacle, is clipped off away due to sloped gradient of navmesh surface (for the first case), then continue on to next available obstacle edge to be drawn. Simply connect the last previous reference point (being marked out) to the current starting draw point if needed to avoid gaps/breakages in the path line. If there is no more "next available obstacle edge" to be drawn, then the algorithm is required to "complete the loop", by reconnecting back a new obstacle line to the very first reference starting obstacle point (clamped along any gradient falloff only, if any).
 
 5. For 2nd case of clipping away due to current triangle edge, the last reference point (being marked out), should be based off any gradient falloff clipping (if any), as though the last reference point was floating outside the bounds of the triangle, instead of the clipped point at triangle edge.
 
