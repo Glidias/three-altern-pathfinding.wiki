@@ -20,9 +20,10 @@ Projected individual convex obstacle region over tri-polygon geometry rules:
 2. When iterating through obstacle edges, determine starting 2D raycast direction to ensure it starts from within current tri-polygon in question. If Forward direction, will add 3D obstacle end-point at tail of raycast. If Reversed direction, will add 3D obstacle end-point at head of raycast. However, the actual path  line drawn must still follow the clockwise/anti-clockwise directional convention flow of the given obstacle, and the raycast direction is merely done to ensure raycasting is conventionally done from within each given triangle.
 3. Clip points while tracing the boundary edge of the hovering obstacle over the navmesh triagnle, happen due to 2 cases. The 1st case is due to gradient falloff. And the other 2nd case is when the obstacle crosses over triangle boundary.
 
-![image](https://user-images.githubusercontent.com/190195/46400117-3666df00-c72c-11e8-9ac1-57d3262e9b79.png)
 
 ![image](https://user-images.githubusercontent.com/190195/46400109-3070fe00-c72c-11e8-84e3-9ec50ed4b44a.png)
+
+![image](https://user-images.githubusercontent.com/190195/46400117-3666df00-c72c-11e8-9ac1-57d3262e9b79.png
 
 ![image](https://user-images.githubusercontent.com/190195/46400124-3961cf80-c72c-11e8-85fb-8bc8fdfad8a4.png)
 
