@@ -1,5 +1,7 @@
 # Overview
 
+Demo: https://playcanvas.com/editor/scene/649337
+
 Idea for creating temporary obstacles:  (This idea is something i thought of which works lsightly different from Recast since recast involves rebuilding tiles by re-voxelisation,  and A+ Project for Unity adopts a difference approach with boolean hole cutting per tile, but mine approach is generally a bit similar but geometry triangle-locally focused and doesn't require tiles...though having a bvh tree of triangles to speed up triangle search queries would be good if you need the performance). 
 
 Project start/end points for the edges along given slope/triangular topology of navmesh from given obstacle hovering above. (For sloping surfaces, take note of basic y=mx+c line formula to determine min/max clamps along x edge direction for the projected blocking edges of obstacle over navmesh surface).
