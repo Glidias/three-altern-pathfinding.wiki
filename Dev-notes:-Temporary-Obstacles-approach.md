@@ -2,7 +2,7 @@
 
 Idea for creating temporary obstacles:  (This idea is something i thought of which works lsightly different from Recast since recast involves rebuilding tiles by re-voxelisation,  and A+ Project for Unity adopts a difference approach with boolean hole cutting per tile, but mine approach is generally a bit similar but geometry triangle-locally focused and doesn't require tiles...though having a bvh tree of triangles to speed up triangle search queries would be good if you need the performance). 
 
-Project start/end points for the edges along given slope/triangular topology of navmesh from given obstacle hovering above. (For sloping surfaces, take note of necessary y=mx+c line formula derivations to determine min/max clamps along x edge direction for the projected blocking edges of obstacle over navmesh surface).
+Project start/end points for the edges along given slope/triangular topology of navmesh from given obstacle hovering above. (For sloping surfaces, take note of basic y=mx+c line formula to determine min/max clamps along x edge direction for the projected blocking edges of obstacle over navmesh surface).
 
 ![image](https://user-images.githubusercontent.com/190195/46347113-fa287580-c67c-11e8-8cad-59da7b610348.png)
 
@@ -20,6 +20,9 @@ Projected individual convex obstacle region over tri-polygon geometry rules:
 2. When iterating through obstacle edges, determine starting 2D raycast direction to ensure it starts from within current tri-polygon in question. However, the actual path  line drawn must still follow the clockwise/anti-clockwise directional convention flow of the given obstacle, and the raycast direction (whether it runs along the conventional obstacle edge line drawin direction or reverse of it for each obstacle line segment) is merely done to ensure raycasting is conventionally done from within each given triangle.
 
 3. Clipped points while tracing the boundary edge of the hovering obstacle over the navmesh triangle, happen due to 2 cases.  The 1st case is when the obstacle edge line crosses over triangle boundary due to 2D raycast from within the triangle itself. The 2nd case is due to gradient falloff in relation to obstacle ceiling proximity clearance.
+
+![image](https://user-images.githubusercontent.com/190195/46400109-3070fe00-c72c-11e8-84e3-9ec50ed4b44a.png)
+![image](https://user-images.githubusercontent.com/190195/46547544-d07e8100-c8fe-11e8-9bfe-e2875350bf93.png)
 
 4. First run through all projected obstacle points that exist within the 2D boundaries of the triangle and add them to the list (for 1st case). Then, check which corner points of the clipping triangle window itself lie fully outside of any of projected obstacle's edges (which imples identify triangle corner points that lie outside the obstacle's boundary)  For any triangle points that lie within the obstacle's boundary (if any) instead of outside , add it to the list. This combined list (set of: {clipped obstacle points within triangle} + {corners of triangle that lie inside boundary of obstacle}) will definitely form the obstacle's convex hull constrained within the triangle boundaries itself. (ie. General n-gon formula => set of: {convex shape's clipped points within convex clipping window} + { corners of convex clipping window that are inside the convex shape }.  Ensure this list is ordered (if it isn't already), by ordering the points in either a clockwise/anti-clockwise direction in relation to angle from it's centroid (which can be simply calculated from the average of all the points in the list)
 
