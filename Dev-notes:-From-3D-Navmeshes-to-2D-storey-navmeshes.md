@@ -10,6 +10,6 @@ How to create 2D storey islands from 3D navmesh?
 
 - Begin: Start on (typically) lowest altitude node of each navmesh group. Flood fill visit from there until node overlap found. Add Breakpoint to NextList at where given node triangle in 2D overlaps another within the navmesh group. Form 1 island from visited triangles.
 
-- while (NextList.NotEmpty()) : CurrentList = NextList; NextList.empty(); Flood fill from breakpoint nodes if not yet visited for CurrentList . Add breakpoints to NextList() during flood fill in similar fashion until overlap found against triangles over currently visited/not yet visited triangles. Form another island from visited triangles.
+- while (NextList.NotEmpty()) : CurrentList = NextList; NextList.empty(); Flood fill from breakpoint nodes if not yet visited for CurrentList . Add breakpoints to NextList() during flood fill in similar fashion until overlap found against triangles over currently visited/not yet visited triangles. Form another island from visited triangles each for each started breakpoint.
 
 - With all storey islands (of 3D triangles) being formed, further split each storey island into more storey islands similarly by flood filling again lowest altitude node per island, but this time, instead of breaking at overlaps which no longer exist, break at edges whose angles exceed a certain threshold . (compare normal vector difference between 2 triangles at given edge to determine if angle at edge exceeds threshold to justify splitting it to another storey island).
