@@ -43,7 +43,7 @@ Multiple obstacles over original tri-polygon reference node:
 Resources:
 Refer to: https://github.com/wanadev/holes-in/blob/master/lib/extruder.js  . Other libraries being used in conjunction with above holes-in, https://github.com/mikolalysenko/cdt2d and https://github.com/junmer/clipper-lib for union merging and subtracting obstacles from main bounding polygon. `cdt2d` is the slowest library though compared to delaunator which is the fastest https://github.com/mapbox/delaunator, but `cdt2d` supports exterior/interior holes automatic generation (into the triangulation itself) via setting bounding edges which can be good for clearing out obstacle holes at the onset of generation.
 
-## Not so ideal tessellation?
+# Not so ideal tessellation?
 
 One of the drawbacks of cutting the navmesh per triangle (though it makes locality management/processing much more easier, ), is that it tends to produce a lot more unnecessary tessellation that may results in sub optimal paths. Using midpoint edge-to-edge pathfinding can be done to mitigate this but it'll still produce sub optimal paths for long thin triangles.
 
