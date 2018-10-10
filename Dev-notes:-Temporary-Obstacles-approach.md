@@ -42,4 +42,7 @@ Multiple obstacles over original tri-polygon reference node:
 
 Resources:
 Refer to: https://github.com/wanadev/holes-in/blob/master/lib/extruder.js  . Other libraries being used in conjunction with above holes-in, https://github.com/mikolalysenko/cdt2d and https://github.com/junmer/clipper-lib for union merging and subtracting obstacles from main bounding polygon. `cdt2d` is the slowest library though compared to delaunator which is the fastest https://github.com/mapbox/delaunator, but `cdt2d` supports exterior/interior holes automatic generation (into the triangulation itself) via setting bounding edges which can be good for clearing out obstacle holes at the onset of generation.
- 
+
+## Not so ideal tessellation?
+
+One of the drawbacks of cutting the navmesh per triangle (though it makes locality management easy), is that it tends to produce a lot more unnecessary tesellation that may results in sub optimal paths. Using midpoint edge-to-edge pathfinding can be done to mitigate this but it'll still produce sub optimal paths for long thin triangles. A better way is to use get the set of triangles that are affected by the dynamic obstacle's projection over the navmesh surface, demolish/un-reference the set of triangles, and form a brand new constrained delauney triangulation within the convex/convave hull of all triangles that were demolished, reconnect them, to reduce unnecessary cuts.  For the case of sloping triangles though, the topology of the modified navmesh will be affected, but this has no bearing whatsoever on positions within the navmesh (only use the modified navmesh geometry with regards to pathfinding), where you still use the original copy of the navmesh used at the beginning for actual position-related queries.
