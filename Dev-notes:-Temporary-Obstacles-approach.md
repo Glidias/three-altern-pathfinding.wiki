@@ -45,7 +45,7 @@ Refer to: https://github.com/wanadev/holes-in/blob/master/lib/extruder.js  . Oth
 
 # Not so ideal tessellation?
 
-One of the drawbacks of cutting the navmesh per triangle (though it makes locality management/processing much more easier, ), is that it tends to produce a lot more unnecessary tessellation that may results in sub optimal paths. Using midpoint edge-to-edge pathfinding can be done to mitigate this but it'll still produce sub optimal paths for long thin triangles.
+One of the drawbacks of cutting the navmesh per triangle (though it makes locality management/processing much easier per triangle node ), is that it tends to produce a lot more unnecessary tessellation that may results in sub optimal paths. Using midpoint edge-to-edge pathfinding can be done to mitigate this but it'll still produce sub optimal paths for long thin triangles.
 
 A better way is to use get the set of triangles that are affected by the dynamic obstacle's projection over the navmesh surface, "demolish"/un-reference the set of triangles, and form a brand new delauney triangulation constrained within the convex/convave hull of all triangles that were "demolished" (using something like cdt2d to define constraints). For the case of sloping triangles though, the topology of the modified navmesh will be affected, but this has no bearing whatsoever on positions within the navmesh (only that you use the modified navmesh geometry with regards to pathfinding), but still use the original copy of the navmesh for actual position-related queries. 
 
