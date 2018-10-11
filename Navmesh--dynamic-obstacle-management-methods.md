@@ -14,7 +14,7 @@ Local submeshes constrained/referenced within original navmesh node triangle wit
 
 When traversing within sub navmesh mode,  `fromNeighbour` is never set during traversal. Neighbours of a given sub navmesh node might link back to another original triangle reference from the original navmesh. This is indicated with an `exit`  `>=0` (eg. `{0,1,2}`) to indicate which neighbour/portal index exits out of current sub navmesh back to the original navmesh node reference. Upon exiting to the new node of the original navmesh, (no longer in sub-navmesh mode), it will then check for subNodes for that given node in order to determine if it also needs to transfer to another submesh. After determing this, it will set `fromNeighbour` reference to the current node before traversing into any other sub navmesh (if any), or any neighboring nodes.  Anytime traversal is made while NOT in sub-navmesh mode, `fromNeighbour` is always updated to the current node.
 
-Exiting portal edges from a given submesh can be identified by having 2 vertices that tallies back to it's original navmesh triangle. It is important to assosiate such edges (of the original navmesh triangle) to the respective neighbours of the original navmesh itself.
+Exiting portal edges from a given submesh can be identified by having 2 vertices that tallies back to the original edge as defined by it's original navmesh triangle. It is important to assosiate such edges (of the original navmesh triangle) to the respective neighbours of the original navmesh itself.
 
 ### Method 2: Local sub-navmesh within original navmesh node triangle only
 
