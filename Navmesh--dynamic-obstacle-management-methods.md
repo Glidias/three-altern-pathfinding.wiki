@@ -50,7 +50,7 @@ Additionally, link the neighbour node back  (vice versa) (of the node itself or 
 _NOTE:_ Before changes are made to a target node's original navMesh's existing `neighbours` array  to reference a submesh node within it, ensure the node has a cached reference of `origNeighbours` available to act as an unchanging reference to the original neighbour nodes from the original navmesh. 
 ___
 
-_NOTE 2:_ Actually, `transformId` checks isn't really needed  assuming  your data structure has no problems with repeated vice versa link assigments. This is also considering the fact that all subMesh creations/updates are done first, then deletions of subMeshes and updating links, than link updates of all new/updated subMeshes.
+_NOTE 2:_ Actually, `transformId` checks might not be needed  assuming  your data structure has no problems with repeated vice versa link assigments. This is also considering the fact that all subMesh creations/updates are done first, then deletions of subMeshes and updating links, than link updates of all new/updated subMeshes.
 _____
 
 For (optional) cleanup of `origNeighbours` caches (if found) from nodes with deleted submeshes, a proximity scan is done from nodes with deleted off submeshes after everything is resolved for the given frame. Run through the nodes with deleted subMeshes and check if all neighboring existing nodes in `neighbours` tally with `origNeighbours`.  If so, the node's `origNeighbours` cache can be deleted. Additionally, run through all `neighbours` of this node and see if the `origNeighbours` caches for each of it's neighbour can be cleared similarly.
