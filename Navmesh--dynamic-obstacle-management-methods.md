@@ -32,6 +32,6 @@ For any navmesh node triangles that no longer have dynamic obstacles affecting i
 
 For (optional) cleanup of `origNeighbours` caches (if found) from nodes with deleted submeshes, a proximity scan is done from nodes with deleted off submeshes.  First,  after resolving all links due to deletions, run through the nodes again and check if all neighboring existing nodes in `neighbours` tally with `origNeighbours`.  If so, the node's `origNeighbours` cache can be deleted. Additionally, run through all `neighbours` of this node and see if the `origNeighbours` caches for each of it's neighbour can be cleared similarly.
 
-**Triangulation, Restoration of Links, Newly Created Links**
+**Triangulation, Restoration of Links from Deleted Submeshes, Newly Created Submesh Links**
 
 When it comes to resolving links between either the original navmesh node triangles vs submesh triangles for the given frame, after updating the triangulations for all submeshes (whether modified or newly created), it is recommended to handle submesh removal/original navmesh triangle node restoration first, prior to handling neighbours of newly created sub-navmeshes. So, handle deleted submeshes first before handling newly created submeshes.
