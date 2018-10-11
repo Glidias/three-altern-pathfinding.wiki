@@ -38,14 +38,14 @@ During a frame where obstacles move around/into place or gets deleted off from t
 
 For any navmesh node triangles with no more obstacles for the given frame (ie. all obstacles were deleted for that frame), nullify the `subMesh` reference. (ie. dispose it off). After that, run through all of them again, and go through the the neighbour links of the current navmesh triangle via `origNeighbours`/`neighbours`. Connect the current node to the surrounding original neighbour nodes' assigned subMeshes (if available),  or else to the original neighbour node itself.
 
-Additionally, link the neighbour node back  (vice versa) (of the node itself or the connecting subMesh node)  for any neighbour nodes with a lower `transformId` (ie. wasn't/won't be updated this frame).
+Additionally, link the neighbour node back  (vice versa) (of the connecting subMesh node or the node itself)  for any neighbour nodes with a lower `transformId` (ie. wasn't/won't be updated this frame).
 
 
 **Handling created/updated submeshes**
 
 For any navmesh node triangles with newly created/updated sub-meshes  for the given frame, check the neighbour links of the given original navmesh triangle via `origNeighbours`/`neighbours`. Connect the current sub-mesh portal node links to the surrounding original neighbour nodes' assigned subMeshes (if available),  or else to the original neighbour node itself.
 
-Additionally, link the neighbour node back  (vice versa) (of the node itself or the connecting subMesh node)  for any neighbour nodes with a lower `transformId` (ie. wasn't/won't be updated this frame).
+Additionally, link the neighbour node back  (vice versa) (of the connecting subMesh node or the node itself)  for any neighbour nodes with a lower `transformId` (ie. wasn't/won't be updated this frame).
 
 _NOTE:_ Before changes are made to a target node's original navMesh's existing `neighbours` array  to reference a submesh node within it, ensure the node has a cached reference of `origNeighbours` available to act as an unchanging reference to the original neighbour nodes from the original navmesh. 
 ___
