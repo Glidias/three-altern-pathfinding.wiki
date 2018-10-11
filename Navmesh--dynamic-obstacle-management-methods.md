@@ -30,7 +30,7 @@ Similar to above but doesn't modify original pathfinding codes. Instead, it modi
   - transformId:Int*
   - obstacles: [Obstacle]*
 
-* - indicates optional properties that aren't applicable for nodes within subMeshes
+`*` indicates optional properties that aren't applicable for nodes within subMeshes
 
 **Handling deleted submeshes**
 
