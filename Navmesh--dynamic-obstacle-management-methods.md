@@ -18,7 +18,9 @@ Exiting portal edges from a given submesh node can be identified by having 2 ver
 
 ### Method 2: Local sub-navmesh within original navmesh node triangle only
 
-Similar to above but doesn't modify original pathfinding codes. Instead, it modifies the navmesh graph neighbour links itself as an additional step. During a frame where obstacles move around/into place or gets deleted off from the nodes of the original navmesh, get a reference of all these navmesh triangle nodes that were affected and update their `transformId` to the latest global timestamp. For these affected nodes which still contain obstacles affecting it,  re-update their individual (self-contained) sub-mesh triangulations as per normal. 
+Similar to above but doesn't modify original pathfinding codes. Instead, it modifies the navmesh graph neighbour links itself as an additional step. 
+
+During a frame where obstacles move around/into place or gets deleted off from the nodes of the original navmesh, get a reference of all these navmesh triangle nodes that were affected and update their `transformId` to the latest global timestamp. For these affected nodes which still contain obstacles affecting it,  re-update their individual (self-contained) sub-mesh triangulations as per normal. 
 
 **The Node structure**
 
