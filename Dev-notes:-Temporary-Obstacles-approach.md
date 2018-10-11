@@ -51,7 +51,7 @@ Refer to: https://github.com/wanadev/holes-in/blob/master/lib/extruder.js  . Oth
 
 _____________
 
-# Management of dynamic obstacles within triangles:
+# Management of dynamic obstacles:
 
 For a full primer, refer to: https://github.com/Glidias/three-altern-pathfinding/wiki/Navmesh--dynamic-obstacle-management-methods
 
