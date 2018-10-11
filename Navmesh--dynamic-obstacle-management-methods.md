@@ -48,7 +48,9 @@ For any navmesh node triangles with newly created/updated sub-meshes  for the gi
 Additionally, link the neighbour node back  (vice versa) (of the node itself or the connecting subMesh node)  for any neighbour nodes with a lower `transformId` (ie. wasn't/won't be updated this frame).
 
 _NOTE:_ Before changes are made to a target node's original navMesh's existing `neighbours` array  to reference a submesh node within it, ensure the node has a cached reference of `origNeighbours` available to act as an unchanging reference to the original neighbour nodes from the original navmesh. 
+___
 
+_NOTE 2:_ Actually, `transformId` checks isn't really needed and it's still equally viable (and safe) to link vice versa all the time. (only you get repeated vice versa link assigments), considering the fact that all subMesh updates are done first, then deletions, than creatings/updates.
 _____
 
 For (optional) cleanup of `origNeighbours` caches (if found) from nodes with deleted submeshes, a proximity scan is done from nodes with deleted off submeshes after everything is resolved for the given frame. Run through the nodes with deleted subMeshes and check if all neighboring existing nodes in `neighbours` tally with `origNeighbours`.  If so, the node's `origNeighbours` cache can be deleted. Additionally, run through all `neighbours` of this node and see if the `origNeighbours` caches for each of it's neighbour can be cleared similarly.
