@@ -1,6 +1,6 @@
 # Overview
 
-Demo: https://playcanvas.com/editor/scene/649337
+Demo: https://playcanv.as/p/rOVt2SJg/
 
 Idea for creating temporary obstacles:  (This idea is something i thought of which works slightly different from Recast since recast involves rebuilding tiles by re-voxelisation,  and A+ Project for Unity adopts a difference approach with boolean hole cutting per tile, but mine approach is generally a bit similar but geometry triangle-locally focused and doesn't require tiles...though having a bvh tree of triangles to speed up triangle search queries would be good if you need the performance).  In short, only the current affected navmesh triangle is being rebuilt locally, not having to locally rebuild the entire mesh/tile/etc..
 
