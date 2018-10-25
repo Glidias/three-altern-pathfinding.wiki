@@ -36,11 +36,10 @@ Note that i'm not too sure if the methods in this proposed algorithm does work a
 - Enclosed point `Y₁` to enclosed point `Y₂`
   - Run through all obstacles (including self) and check: If both corners lie enclosed within a same obstacle?
      - if Yes, do nothing.
-     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections (that must also NOT exist as fully enclosed under condition Y) `{!Y({Y₁∩]Y₂}⊕{Y₂∩]Y₁})}` to set Z. For the XOR `⊕` (used for handling matching edge intersection cases), if both or a combination of points happen to have the same welded point position from both directions , they will cancel themselves out and will not be added to set Z as well.
+     - else, Run a raycast from any direction against all outward and inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections (that must also NOT exist as fully enclosed under condition Y) `{!Y({Y₁∩[]Y₂})}` to set Z. 
 
 Legend:
 - `{}` - Set of points satisfying condition (within)
-- `⊕` - Exclusive OR (XOR) operator
 - `∩[`- From (lhs)...Raycast to...(rhs) to get intersections for outward facing edges 
 - `∩]` From (lhs)...Raycast to...(rhs) to get intersections for inward facing edges 
 - `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
