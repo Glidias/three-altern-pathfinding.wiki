@@ -24,6 +24,8 @@ To generate list of ordered points along concave hull from list of convex hulls 
 
 ### a. Proposed algorithm to determine union point set `{P} - {Y} + {Z}`
 
+(Note: doesn't really work. Consider just using something like: https://stackoverflow.com/questions/6844462/polygon-union-without-holes  with just `{P}  - {Y}` and tracing along edges.
+
 For the algorithm to work, also note that all generated sets of points {P}, {Y}, and {Z} must be welded by a certain precision threshold to prevent duplicate points over the same position. (not sure if zero weld threshold could suffice as well?).
 
 Note that i'm not too sure if the methods in this proposed algorithm does work and is 100% foolproof in generating a concave union polygon of their intersecting convex hulls. (I'm just picking this off intuitively from mental/paper visualisation). It's a simple method using some basic dot product in/out checks and line intersection raycasts. Below are the given methods.
