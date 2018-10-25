@@ -15,12 +15,12 @@ ____________
 
 1: A Concave set is a union of intersecting convex obstacles which consist of: 
 
-- a. ordered list of points along concave hull 
-- b. the given triangulation constrained within the concave hull itself
+- **a.** ordered list of points along concave hull 
+- **b.** the given triangulation constrained within the concave hull itself
 
 To generate list of ordered points along concave hull from list of convex hulls that are intersecting among each other per group, first get the entire union outline point set as defined: {P} - {Y} + {Z}, where P refers to the initial set of all obstacle corner points,  Y refers to the corner points that lie fully enclosed, and Z refers to the (possible) clip intersection points along obstacle edges with enclosed corner points. After the set is retrieved, sort the points in clockwise/anti-clockwise order using the method described in: https://stackoverflow.com/questions/6989100/sort-points-in-clockwise-order  to get the outline shape. But first, how to determine the union outline point set?
 
-### Proposed algorithm to determine union point set `{P} - {Y} + {Z}`
+### a. Proposed algorithm to determine union point set `{P} - {Y} + {Z}`
 
 For the algorithm to work, also note that all generated sets of points {P}, {Y}, and {Z} must be welded by a certain precision threshold to prevent duplicate points over the same position. (not sure if zero weld threshold could suffice as well?).
 
@@ -45,6 +45,8 @@ Legend:
 - `∩<`- raycast for nearest point only. `<` indicates nearest modifier
 - `∩>`- raycast for furthest point only. `>` indicates furthest modifier
 ____
+
+### b. Constrained triangulation within concave obstacle hull outline
 
 To generate triangulation of listed outline points of concave hull above, use the delauney triangulation method which also provides a convex hull of the triangulation. Then, mark out all points that happen to be on the generated convex hull of delauney triangulation as "convex". After this, triangles that lie outside the concave hull will be omitted by determining the outlying convex edges, and is  determined intuitively with the following approach:
 
