@@ -26,15 +26,6 @@ For the algorithm to work, also note that all generated sets of points {P}, {Y},
 
 Note that i'm not too sure if the methods in this proposed algorithm does work and is 100% foolproof in generating a concave union polygon of their intersecting convex hulls. Below are the given methods.
 
-Legend:
-- `{}` - Set of points satisfying condition (within)
-- `⊕` - Exclusive OR (XOR) operator
-- `∩[`- From (lhs)...Raycast to...(rhs) to get intersections for outward facing edges 
-- `∩]` From (lhs)...Raycast to...(rhs) to get intersections for inward facing edges 
-- `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
-- `∩<`- raycast for nearest point only. `<` indicates nearest modifier
-- `∩>`- raycast for furthest point only. `>` indicates furthest modifier
-
 {Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
 
 {Z} can be determined by checking along each related obstacle's edges (of enclosed points `Y`) for the following edge corner point combinations and their respective actions:
@@ -44,6 +35,15 @@ Legend:
   - Run through all obstacles (including self) and check: If both corners lie enclosed within a same obstacle?
      - if Yes, do nothing.
      - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections `{Y∩]Y}⊕{Y∩]Y}` to set Z. This means that if both or a combination of points happen to have the same welded point position from both directions, they will cancel thsemselves out and will not be added to set Z.
+
+Legend:
+- `{}` - Set of points satisfying condition (within)
+- `⊕` - Exclusive OR (XOR) operator
+- `∩[`- From (lhs)...Raycast to...(rhs) to get intersections for outward facing edges 
+- `∩]` From (lhs)...Raycast to...(rhs) to get intersections for inward facing edges 
+- `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
+- `∩<`- raycast for nearest point only. `<` indicates nearest modifier
+- `∩>`- raycast for furthest point only. `>` indicates furthest modifier
 ____
 
 To generate triangulation of listed outline points of concave hull above, use the delauney triangulation method which also provides a convex hull of the triangulation. Then, mark out all points that happen to be on the generated convex hull of delauney triangulation as "convex". After this, triangles that lie outside the concave hull will be omitted by determining the outlying convex edges, and is  determined intuitively with the following approach:
