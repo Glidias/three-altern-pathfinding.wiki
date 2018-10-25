@@ -25,8 +25,8 @@ All generated sets of points {P}, {Y}, and {Z} must be welded by a certain preci
 {Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
 
 {Z} can be determined by checking along each related obstacle edges for the following combinations and the respective actions:
-- Enclosed to non-enclosed (or vice versa).
-  - Run a raycast from non-enclosed point to enclosed point against all outward facing edges of other obstacles to add nearest point of intersection to set Z. `<({Y-X})∩[Y`
+- Enclosed `Y` to non-enclosed `({P}-{Y})` (or vice versa).
+  - Run a raycast from non-enclosed point to enclosed point  against all outward facing edges of other obstacles to add nearest point of intersection to set Z. `({P}-{Y})∩<[Y`
 - Enclosed to enclosed
   - Run through all obstacles and check: If both corners lie enclosed within a same obstacle?
      - if Yes, do nothing.
@@ -35,6 +35,8 @@ All generated sets of points {P}, {Y}, and {Z} must be welded by a certain preci
 Legend:
 - `{}` - Set of points satisfying condition (within)
 - `⊕` - Exclusive OR (XOR) operator
+- `∩<`- `<` indicates nearest
+- `∩>`- `>` indicates furthest
 - `∩[`- From (lhs)...Raycast to...(rhs) to get intersections for outward facing edges 
 - `∩]` From (lhs)...Raycast to...(rhs) to get intersections for inward facing edges 
 - `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
