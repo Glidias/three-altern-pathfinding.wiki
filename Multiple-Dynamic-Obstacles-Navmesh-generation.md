@@ -35,11 +35,11 @@ All generated sets of points {P}, {Y}, and {Z} must be welded by a certain preci
 Legend:
 - `{}` - Set of points satisfying condition (within)
 - `⊕` - Exclusive OR (XOR) operator
-- `∩<`- `<` indicates nearest
-- `∩>`- `>` indicates furthest
 - `∩[`- From (lhs)...Raycast to...(rhs) to get intersections for outward facing edges 
 - `∩]` From (lhs)...Raycast to...(rhs) to get intersections for inward facing edges 
 - `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
+- `∩<`- raycast for nearest point only. `<` indicates nearest modifier
+- `∩>`- raycast for furthest point only. `>` indicates furthest modifier
 ____
 
 To generate triangulation of listed outline points of concave hull above, use the delauney triangulation method which also provides a convex hull of the triangulation. Then, mark out all points that happen to be on the generated convex hull of delauney triangulation as "convex". After this, triangles that lie outside the concave hull will be omitted by determining the outlying convex edges, and is  determined intuitively with the following approach:
