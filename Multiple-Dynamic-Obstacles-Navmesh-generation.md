@@ -11,7 +11,7 @@ Second pass check polygon intersects failed against neighbours in order to confi
 
 If during second pass detected intersection , this will belong to third pass...
 
-third pass (for confirmed intersecting obstacles), these must be combined into a single concave obstacle union group (HOW?) with unique concave set IDs  (among contiguous set of intersecting objects).
+third pass (for confirmed intersecting obstacles), these must be combined into a single concave obstacle union group (HOW?) with unique concave set IDs  (among contiguous set of intersecting objects), starting from `convexLen` onwards.
 
 ____________
 
