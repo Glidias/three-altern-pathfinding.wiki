@@ -30,10 +30,11 @@ All generated sets of points {P}, {Y}, and {Z} must be welded by a certain preci
 - Enclosed to enclosed
   - Run through all obstacles and check: If both corners lie enclosed within a same obstacle?
      - if Yes, do nothing.
-     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections `XOR({Y∩]Y}, {Y∩]Y})` to set Z. This means that if both or a combination of points happen to have the same welded point position from both directions, they will cancel thsemselves out and will not be added to set Z.
+     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections `{Y∩]Y}⊕{Y∩]Y}` to set Z. This means that if both or a combination of points happen to have the same welded point position from both directions, they will cancel thsemselves out and will not be added to set Z.
 
 Legend:
 - `{}` - Set of points satisfying condition (within)
+- `⊕` - Exclusive OR (XOR) operator
 - `∩[`- From (lhs)...Raycast to...(rhs) to get intersections for outward facing edges 
 - `∩]` From (lhs)...Raycast to...(rhs) to get intersections for inward facing edges 
 - `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
