@@ -2,7 +2,7 @@
 
 ## Degenerate dummy nodes
 
-For all methods, nodes marked as `degenerate` (if if exists), (dummy zero-area triangles) to indicate node triangles with all edges being collinear, where portals are originally meant to be added to the list during pathfinding funneling, are only modified in place rather than added ( to pick the smaller portal if available), when traversing through a consecutive series of degenerate nodes. Traversing through such nodes consecutively are costless in all circumstances.  
+For all methods, nodes marked as `degenerate` (if if exists), (dummy zero-area triangles) to indicate node triangles with all edges being collinear, where portals are originally meant to be added to the list during pathfinding funneling, are only modified in place rather than added ( to pick the smaller portal if available), when traversing through a consecutive series of degenerate nodes. T
 
 Only the transition into the last consecutive degenerate node from non-degenerate and the transition out of current degenerate node to non-degenerate, is costed.
 
