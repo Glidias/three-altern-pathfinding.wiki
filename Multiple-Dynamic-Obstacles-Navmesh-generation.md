@@ -13,10 +13,10 @@ third pass (for confirmed intersecting obstacles), these must be combined into a
 
 ____________
 
-1:A Concave set is a union of intersecting convex obstacles which consist of: 
+1: A Concave set is a union of intersecting convex obstacles which consist of: 
 
-- ordered list of points along concave hull 
-- the given triangulation constrained within the concave hull itself
+- a. ordered list of points along concave hull 
+- b. the given triangulation constrained within the concave hull itself
 
 To generate list of ordered points along concave hull from list of convex hulls that are intersecting among each other per group, first get the entire union outline point set as defined: {P} - {Y} + {Z}, where P refers to the initial set of all obstacle corner points,  Y refers to the corner points that lie fully enclosed, and Z refers to the (possible) clip intersection points along obstacle edges with enclosed corner points. After the set is retrieved, sort the points in clockwise/anti-clockwise order using the method described in: https://stackoverflow.com/questions/6989100/sort-points-in-clockwise-order  to get the outline shape. But first, how to determine the union outline point set?
 
