@@ -18,9 +18,28 @@ ____________
 - ordered list of points along concave hull 
 - the given triangulation constrained within the concave hull itself
 
-To generate list of ordered points along concave hull from list of convex hulls that are intersecting among each other per group, first get the entire outline point set by using: {P} - {Y} + {Z}, where P refers to the initial set of all obstacle corner points,  Y refers to the corner points that lie fully enclosed, and Z refers to the clip intersection points along edges from enclosed corner point to a non-enclosed corner point (or vice versa). After the set is retrieved, sort the points in clockwise/anti-clockwise order using the method described in: https://stackoverflow.com/questions/6989100/sort-points-in-clockwise-order  to get the outline shape.
+To generate list of ordered points along concave hull from list of convex hulls that are intersecting among each other per group, first get the entire outline point set by using: {P} - {Y} + {Z}, where P refers to the initial set of all obstacle corner points,  Y refers to the corner points that lie fully enclosed, and Z refers to the (possible) clip intersection points along obstacle edges with enclosed corner points. After the set is retrieved, sort the points in clockwise/anti-clockwise order using the method described in: https://stackoverflow.com/questions/6989100/sort-points-in-clockwise-order  to get the outline shape.
 
-To generate triangulation of listed outline points of concave hull, use the delauney triangulation method which also provides a convex hull of the triangulation. Then, mark out all points that happen to be on the generated convex hull of delauney triangulation as "convex". After this, triangles that lie outside the concave hull will be omitted by determining the outlying convex edges, and is  determined intuitively with the following approach:
+All generated sets of points {P}, {Y}, and {Z} must be welded by a certain precision threshold, and thus the outline set is also welded.
+
+{Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
+
+{Z} can be determined by checking along each related obstacle edges for the following combinations and the respective actions:
+- Enclosed to non-enclosed (or vice versa).
+  - Run a raycast from non-enclosed point to enclosed point against all outward facing edges of other obstacles to add nearest point of intersection to set Z. `<({Y-X})∩[Y`
+- Enclosed to enclosed
+  - Run through all obstacles and check: If both corners lie enclosed within a same obstacle?
+     - if Yes, do nothing.
+     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self) and add all exclusively unique points of intersections `XOR({Y∩]Y}, {Y∩]Y})`
+
+Legend:
+`{}` - Set of points satisfying condition (within)
+`∩[`- From (lhs)...Raycast outward facing edges to...(rhs)
+`∩]` From (lhs)...Raycast inward facing edges to...(rhs)
+`∩[]` From (lhs)...Raycast both edges to...(rhs)
+____
+
+To generate triangulation of listed outline points of concave hull above, use the delauney triangulation method which also provides a convex hull of the triangulation. Then, mark out all points that happen to be on the generated convex hull of delauney triangulation as "convex". After this, triangles that lie outside the concave hull will be omitted by determining the outlying convex edges, and is  determined intuitively with the following approach:
 
 - For any given triangles whose any exact ===2 points are marked as convex, and their point index difference along the list of points along concave hull happens to be greater than 1, those triangles can be omitted from the concave hull triangle list. (if ===1 point being convex only or all ===3 points are convex, then triangle still is kept.)
 
