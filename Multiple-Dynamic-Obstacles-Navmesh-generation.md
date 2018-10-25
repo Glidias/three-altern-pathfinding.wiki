@@ -20,7 +20,7 @@ ____________
 
 To generate list of ordered points along concave hull from list of convex hulls that are intersecting among each other per group, first get the entire outline point set by using: {P} - {Y} + {Z}, where P refers to the initial set of all obstacle corner points,  Y refers to the corner points that lie fully enclosed, and Z refers to the (possible) clip intersection points along obstacle edges with enclosed corner points. After the set is retrieved, sort the points in clockwise/anti-clockwise order using the method described in: https://stackoverflow.com/questions/6989100/sort-points-in-clockwise-order  to get the outline shape.
 
-All generated sets of points {P}, {Y}, and {Z} must be welded by a certain precision threshold, and thus the outline set is also welded.
+All generated sets of points {P}, {Y}, and {Z} must be welded by a certain precision threshold to prevent duplicate points over the same position.
 
 {Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
 
