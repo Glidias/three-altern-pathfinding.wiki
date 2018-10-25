@@ -31,12 +31,12 @@ Note that i'm not too sure if the methods in this proposed algorithm does work a
 {Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
 
 {Z} can be determined by checking along each related obstacle's edges (of enclosed points `Y`) for the following edge corner point combinations and their respective actions:
-- Enclosed `Y` to non-enclosed `({P}-{Y})` (or vice versa).
+- Enclosed `Y` point to non-enclosed `({P}-{Y})` point (or vice versa).
   - Run a raycast from non-enclosed point to enclosed point  against all outward facing edges of other obstacles to add nearest point of intersection to set Z. `({P}-{Y})∩<[Y`
-- Enclosed to enclosed
+- Enclosed point `Y₁` to enclosed point `Y₂`
   - Run through all obstacles (including self) and check: If both corners lie enclosed within a same obstacle?
      - if Yes, do nothing.
-     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections `{Y∩]Y}⊕{Y∩]Y}` to set Z. This means that if both or a combination of points happen to have the same welded point position from both directions, they will cancel thsemselves out and will not be added to set Z.
+     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections `{Y₁∩]Y₂}⊕{Y₂∩]Y₁}` to set Z. This means that if both or a combination of points happen to have the same welded point position from both directions, they will cancel thsemselves out and will not be added to set Z.
 
 Legend:
 - `{}` - Set of points satisfying condition (within)
