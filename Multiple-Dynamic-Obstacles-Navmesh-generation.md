@@ -28,7 +28,7 @@ For the algorithm to work, also note that all generated sets of points {P}, {Y},
 
 Note that i'm not too sure if the methods in this proposed algorithm does work and is 100% foolproof in generating a concave union polygon of their intersecting convex hulls. (I'm just picking this off intuitively from mental visualisation). Below are the given methods.
 
-{Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
+{Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y. Mark such points accordingly as "enclosed".
 
 {Z} can be determined by checking along each related obstacle's edges (of enclosed points `Y`) for the following edge corner point combinations and their respective actions:
 - Enclosed `Y` point to non-enclosed `({P}-{Y})` point (or vice versa).
