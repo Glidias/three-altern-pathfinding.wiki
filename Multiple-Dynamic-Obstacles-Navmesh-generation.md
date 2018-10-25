@@ -1,4 +1,4 @@
-### Overview
+### Preparation
 
 Among all obstacles being generated within a given region, provide either exact bounding boxes of those points or use fixed/pre-set conservative bounding boxes per obstacle for quick early out checks.
 
