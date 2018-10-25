@@ -36,7 +36,7 @@ Note that i'm not too sure if the methods in this proposed algorithm does work a
 - Enclosed point `Y₁` to enclosed point `Y₂`
   - Run through all obstacles (including self) and check: If both corners lie enclosed within a same obstacle?
      - if Yes, do nothing.
-     - else, Run a raycast from any direction against all outward and inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections (that must also NOT exist as fully enclosed under condition Y) `{!Y({Y₁∩[]Y₂})}` to set Z. 
+     - else, Run a raycast from any direction against all outward and inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections that do not exist as fully enclosed under condition Y) `{!Y({Y₁∩[]Y₂})}` to set Z. 
 
 Legend:
 - `{}` - Set of points satisfying condition (within)
