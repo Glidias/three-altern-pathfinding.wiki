@@ -1,4 +1,6 @@
-Among all obstacles being generated within a given region, provide either exact bounding boxes of those points or use fixed/pre-set conservative bounding boxes per obstacle...
+### Overview
+
+Among all obstacles being generated within a given region, provide either exact bounding boxes of those points or use fixed/pre-set conservative bounding boxes per obstacle for quick early out checks.
 
 Then, group these obstacles accordingly by individial convex hull IDs , (obstacles that don't intersect with any others), and also concave hull IDs. (obstacles that intersect among others forming a union concave hull group ID each)
 
