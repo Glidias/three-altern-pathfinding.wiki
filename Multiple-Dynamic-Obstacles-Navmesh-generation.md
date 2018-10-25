@@ -51,5 +51,5 @@ ________________
 ### Generating navmesh
 
 Now, form the navmesh's delauney triangulation with both convex set of points and concave set of points with the following conditions to determine concave/convex "holes" respectively:
-- If all 3 triangle points happens to have the same obstacle ID and belongs to a concave obstacle (`>=convexLen`), check if triangle  centroid lies outside the given concave set of convex polygons from polygons, and if so, skip node creation at triangle. 
+- If all 3 triangle points happens to have the same obstacle ID and belongs to a concave obstacle (`>=convexLen`), check if triangle  centroid lies inside  the given set of convex obstacle polygons that formed the concave obstacle union, and if so, skip node creation at triangle. 
 - If all 3 triangle points happens to have the same obstacle ID and belongs to a convex obstacle (`<convexLen`), then node creation can be skipped as well.
