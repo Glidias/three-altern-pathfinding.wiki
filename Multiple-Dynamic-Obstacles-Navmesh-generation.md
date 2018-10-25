@@ -20,19 +20,11 @@ ____________
 
 To generate list of ordered points along concave hull from list of convex hulls that are intersecting among each other per group, first get the entire union outline point set as defined: {P} - {Y} + {Z}, where P refers to the initial set of all obstacle corner points,  Y refers to the corner points that lie fully enclosed, and Z refers to the (possible) clip intersection points along obstacle edges with enclosed corner points. After the set is retrieved, sort the points in clockwise/anti-clockwise order using the method described in: https://stackoverflow.com/questions/6989100/sort-points-in-clockwise-order  to get the outline shape. But first, how to determine the union outline point set?
 
-### Algorithm to determine union point set `{P} - {Y} + {Z}`
+### Proposed algorithm to determine union point set `{P} - {Y} + {Z}`
 
-For the algorithm to work, also note that all generated sets of points {P}, {Y}, and {Z} must be welded by a certain precision threshold to prevent duplicate points over the same position. (not sure if zero weld threshold could suffice as well?) 
+For the algorithm to work, also note that all generated sets of points {P}, {Y}, and {Z} must be welded by a certain precision threshold to prevent duplicate points over the same position. (not sure if zero weld threshold could suffice as well?).
 
-{Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
-
-{Z} can be determined by checking along each related obstacle edges for the following combinations and the respective actions:
-- Enclosed `Y` to non-enclosed `({P}-{Y})` (or vice versa).
-  - Run a raycast from non-enclosed point to enclosed point  against all outward facing edges of other obstacles to add nearest point of intersection to set Z. `({P}-{Y})∩<[Y`
-- Enclosed to enclosed
-  - Run through all obstacles and check: If both corners lie enclosed within a same obstacle?
-     - if Yes, do nothing.
-     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections `{Y∩]Y}⊕{Y∩]Y}` to set Z. This means that if both or a combination of points happen to have the same welded point position from both directions, they will cancel thsemselves out and will not be added to set Z.
+Note that i'm not too sure if the methods in this proposed algorithm does work and is 100% foolproof in generating a concave union polygon of their intersecting convex hulls. Below are the given methods.
 
 Legend:
 - `{}` - Set of points satisfying condition (within)
@@ -42,6 +34,16 @@ Legend:
 - `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
 - `∩<`- raycast for nearest point only. `<` indicates nearest modifier
 - `∩>`- raycast for furthest point only. `>` indicates furthest modifier
+
+{Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y.
+
+{Z} can be determined by checking along each related obstacle's edges (of enclosed points `Y`) for the following edge corner point combinations and their respective actions:
+- Enclosed `Y` to non-enclosed `({P}-{Y})` (or vice versa).
+  - Run a raycast from non-enclosed point to enclosed point  against all outward facing edges of other obstacles to add nearest point of intersection to set Z. `({P}-{Y})∩<[Y`
+- Enclosed to enclosed
+  - Run through all obstacles (including self) and check: If both corners lie enclosed within a same obstacle?
+     - if Yes, do nothing.
+     - else, Run 2 raycasts from both directions against all inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections `{Y∩]Y}⊕{Y∩]Y}` to set Z. This means that if both or a combination of points happen to have the same welded point position from both directions, they will cancel thsemselves out and will not be added to set Z.
 ____
 
 To generate triangulation of listed outline points of concave hull above, use the delauney triangulation method which also provides a convex hull of the triangulation. Then, mark out all points that happen to be on the generated convex hull of delauney triangulation as "convex". After this, triangles that lie outside the concave hull will be omitted by determining the outlying convex edges, and is  determined intuitively with the following approach:
