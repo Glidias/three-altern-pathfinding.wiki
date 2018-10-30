@@ -28,23 +28,6 @@ For the algorithm to work, also note that all generated sets of points {P}, {Y},
 {Y} can be determined by checking the inverse of which obstacle point lies completely on or outside (early out) any of the given outward facing planes from any other obstacle. If they happen to lie completely enclosed within all planes of a given obstacle, then that point is "enclosed" and belongs to set Y. Mark such points accordingly as "enclosed".
 
 {Z} can be determined by checking along each related obstacle's edges (of enclosed points `Y`) for the following edge corner point combinations and their respective actions:
-- Enclosed `Y` point to non-enclosed `({P}-{Y})` point (or vice versa).
-  - Run a raycast from non-enclosed point to enclosed point  against all outward facing edges of other obstacles to add nearest point of intersection to set Z. `({P}-{Y})∩<[Y`
-- Point `Y₁` to  point `Y₂` Where  both points are enclosed.
-  - Run through all obstacles (including self) and check: If both corners lie enclosed within a same obstacle?
-     - if Yes, do nothing.
-     - else, Run a raycast from any direction against all outward and inward facing edges of all obstacles (including obstacle self due to inward facing edges needed to be checked) and add all exclusively unique points of intersections that do not exist as fully enclosed under condition Y) `{!Y({Y₁∩[]Y₂})}` to set Z. 
-
-
-Legend:
-- `{}` - Set of points satisfying condition (within)
-- `∩[`- From (lhs)...Raycast to...(rhs) to get intersections for outward facing edges 
-- `∩]` From (lhs)...Raycast to...(rhs) to get intersections for inward facing edges 
-- `∩[]` From (lhs)...Raycast to...(rhs) to get intersections for both edges 
-- `∩<`- raycast for nearest point only. `<` indicates nearest modifier
-- `∩>`- raycast for furthest point only. `>` indicates furthest modifier
-
-___
 
 - Pairwise SAT checks to group intersecting polygons into concave groups.
 - If SAT collision detected (explicit overlap found),  add neighbor reference on subject polygon towards target polygon.
