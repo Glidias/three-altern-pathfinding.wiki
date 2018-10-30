@@ -44,6 +44,8 @@ Legend:
 - `∩<`- raycast for nearest point only. `<` indicates nearest modifier
 - `∩>`- raycast for furthest point only. `>` indicates furthest modifier
 
+___
+
 - Pairwise SAT checks to group intersecting polygons into concave groups.
 - If SAT collision detected (note: must check for overlapping, touching doesn't count), add neighbor reference on subject polygon towards target polygon.
 - Assign to SAT common incrementing counter ID group (if no ID yet found for either subject polygon or target polygon) to both subject polygon and target polygon. Add Respective shapes to group list.
