@@ -33,7 +33,7 @@ For the algorithm to work, also note that all generated sets of points {P}, {Y},
 - If SAT collision detected (explicit overlap found),  add neighbor reference on subject polygon towards target polygon.
 - Assign to SAT common incrementing counter ID group (if no ID yet found for either subject polygon or target polygon) to both subject polygon and target polygon. Add Respective shapes to group list.
 
-- For each group:
+- For each concave shape group:
   - Z = Get List of Added Intersection points among all subject polygons versus their target neighbour(s). Only add such an intersection point if it's doesn't lie fully contained in another neighboring polygon (that isn't target neighbour, if any).
   - Y' = For all Points on original convex polygons that lie fully contained in another neighboring polygon (vice versa), and omit them out so that only those points that lie "outside" remain.
   - Add Y' + Z together and you've got the point soup of all points that belong to the concave set.
